@@ -71,7 +71,7 @@ class PracticeGameState extends State<PracticeGame> {
   Widget build(BuildContext context) {
     if (practiceWords.length - 1 == UserProperties.instance.practiceGameIndex) {
       return Material(
-        color: const Color.fromRGBO(213, 204, 158, 1),
+        color: defaultBackgroundColor,
         child: Column(
           children: [
             Padding(

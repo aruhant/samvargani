@@ -3,7 +3,8 @@ import 'package:line_icons/line_icons.dart';
 import 'package:tinycolor2/tinycolor2.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-const defaultGameColor =  Color.fromRGBO(213, 204, 158, 1);
+const defaultBackgroundColor = Color.fromRGBO(213, 204, 158, 1);
+const defaultIconColors = [Colors.black];
 
 class GameAnswer {
   final String answer;
@@ -22,8 +23,8 @@ class GameAnswer {
     required this.answer,
     this.title,
     required this.meaning,
-    this.colors = const [defaultGameColor],
-    this.backgroundColor = defaultGameColor,
+    this.colors = defaultIconColors,
+    this.backgroundColor = defaultBackgroundColor,
     this.icons,
     this.images,
     this.moveHorizontal = true,
@@ -77,10 +78,10 @@ class GameAnswer {
           ? (json['colors'] as List)
                 .map((e) => TinyColor.fromString(e).color)
                 .toList()
-          : const [defaultGameColor],
+          : defaultIconColors,
       backgroundColor: json['backgroundColor'] != null
           ? TinyColor.fromString(json['backgroundColor']).color
-          : defaultGameColor,
+          : defaultBackgroundColor,
       icons: json['icons'] != null
           ? (json['icons'] as List)
                 .map(

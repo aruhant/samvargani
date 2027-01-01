@@ -24,7 +24,7 @@ class TransitionPage extends StatelessWidget {
       LocaleKeys.intro_tutorial_tutorial3_next.tr(),
     ];
     return Material(
-        color: const Color.fromRGBO(213, 204, 158, 1),
+        color: defaultBackgroundColor,
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: Column(

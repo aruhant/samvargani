@@ -57,7 +57,7 @@ class GameHelpWidgetState extends State<GameHelpWidget> {
 
     return IntroductionScreen(
       key: introKey,
-      globalBackgroundColor: const Color.fromRGBO(213, 204, 158, 1),
+      globalBackgroundColor: defaultBackgroundColor,
       allowImplicitScrolling: true,
       autoScrollDuration: null,
       bodyPadding: EdgeInsets.only(left: 24.w, right: 24.w),

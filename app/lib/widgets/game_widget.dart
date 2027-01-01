@@ -84,7 +84,7 @@ class _GameWidgetState extends State<GameWidget> {
   Widget build(BuildContext context) {
     //print('valueKey: $valueKey, shouldShowHint: $shouldShowHint, hintIcons.isEmpty: ${hintIcons.isEmpty}');
     return Scaffold(
-      backgroundColor: defaultGameColor,
+      backgroundColor: defaultBackgroundColor,
       body: Stack(
         children: [
           if (shouldShowHint && hintIcons.isNotEmpty)
