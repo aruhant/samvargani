@@ -1,0 +1,49 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "wotd": {
+      ".read": true,
+      ".write": false
+    },
+    "leaderboard": {
+      ".read": true,
+      "practice": {
+        "$uid": {
+          ".write": "newData.exists() && $uid.matches(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/) && (!data.exists() || (newData.child('name').val() === data.child('name').val() && newData.child('level').val() >= data.child('level').val()))",
+          ".validate": "newData.hasChildren(['name', 'level'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+          },
+          "level": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() > 4 && newData.val() <= 1000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "$day": {
+        "$uid": {
+          ".write": "newData.exists() && !data.exists() && $uid.matches(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/) && ($day === '' + ((now - now % 86400000) / 86400000 - 2) || $day === '' + ((now - now % 86400000) / 86400000 - 1) || $day === '' + ((now - now % 86400000) / 86400000) || $day === '' + ((now - now % 86400000) / 86400000 + 1))",
+          ".validate": "newData.hasChildren(['name', 'score', 'UTC', 'local'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+          },
+          "score": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000"
+          },
+          "UTC": {
+            ".validate": "newData.val() === now"
+          },
+          "local": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?$/)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}
