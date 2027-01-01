@@ -7,6 +7,7 @@ import 'package:paheli/models/cell.dart';
 import 'package:paheli/models/game.dart';
 import 'package:paheli/models/user_properties.dart';
 import 'package:paheli/translations/locale_keys.g.dart';
+import 'package:paheli/utils/daily_words_export.dart';
 import 'package:paheli/utils/notifications.dart';
 import 'package:paheli/utils/string.dart';
 import 'package:paheli/widgets/keyboard.dart';
@@ -343,6 +344,13 @@ class _GameWidgetState extends State<GameWidget> {
   }
 
   void submit(value) {
+    if (isExportCode(value)) {
+      controller.clear();
+      shareDailyWords(context).then((value) {
+        if (mounted) setState(() => message = value);
+      });
+      return;
+    }
     if (value.trim().toLowerCase() == 'notify') {
       testnotification().then((value) => setState(() {
             message = value;
