@@ -6,3 +6,5 @@ app/ios/fastlane
 google-services.json
 app/ios/Runner.app.dSYM.zip
 app/ios/Runner.ipa
+/scripts/
+/.github/instructions/
